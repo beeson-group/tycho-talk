@@ -94,11 +94,11 @@ TyCHO, in the same repository, is the group's Python package and browser runtime
 
 - Before you start a change, search the open issues, the open PRs, and the remote branches for the same work, and report what you find to the person you work for.
 - Start changes from GitHub issues. Issues are not needed for changes under about 20 lines, documentation-only changes, or dependency bumps.
-- If an existing issue fits the change, extend it rather than opening a new one. Open separate issues for bugs that reproduce on `main`.
-- The issue type is `Bug` for a crash, a regression, or unintended behavior, `Feature` for behavior that is new to the repository, and `Task` for a refactor or performance improvement without new behavior.
+- Extend an existing issue when the change belongs to it, rather than opening a new one. Open separate issues for bugs that reproduce on `main`.
+- The issue type is `Bug` for a crash, a regression, or unintended behavior, `Feature` for behavior that the repository does not have yet, and `Task` for a refactor or performance improvement without new behavior.
 - Write a `Bug` under the headings Expected behavior, Actual behavior, Reproduction on `main`, and Version and browser.
 - Write feature issues under the headings Idea, Hard requirements, and Soft requirements.
-- Name your branch `<surname>/<N>-<two-or-three-words>` in lowercase, where the surname is the one of the person you work for and `N` is the number of the issue. Leave `<N>-` out when there is no issue.
+- Name your branch `<surname>/<N>-<two-or-three-words>` in lowercase, where the surname is the one of the person you work for and `N` is the number of the issue. Leave `<N>-` out when the change does not have an issue.
 <!-- shared:end -->
 
 ## Commits and PRs
@@ -109,7 +109,7 @@ TyCHO, in the same repository, is the group's Python package and browser runtime
 - Show every UI change in the description of the PR, not in a comment, as one image with the state before on the left and the state after on the right. Show motion or timing as one short video with both states side by side. Write the video alone in its paragraph, so that it is played in place.
 - Take the images and videos yourself, and upload them without asking. Write each into the body file as `![alt](./file.png)`, and name the file with `--attach` of `gh pr create` or `gh pr edit`, in `gh` 2.99 or later. Keep each file under 10 MB, and a video in H.264 as MP4.
 - Never commit PR-only screenshots or assets such as `.github/pr-assets/`, and never upload them anywhere but GitHub.
-- Mark a PR as ready for review only when every check is green and you are told to by the person you work for.
+- Mark a PR as ready for review only when every check is green and the person you work for agrees.
 - If you think CI itself is broken, say so in the description but DO NOT change CI unless explicitly instructed to do so.
 - Watch CI until everything is green. DO NOT hand over until you have fixed all CI problems, and addressed `pr-agent` code reviews.
 - Merge a PR only when you are told to by the person you work for.
