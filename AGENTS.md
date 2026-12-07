@@ -50,9 +50,12 @@ npm run check -- --browser firefox          # the same in Firefox, or in Safari 
 npm run pdf                                 # slides.pdf, one page per step
 npm run pptx                                # slides.pptx, one click per step, with recordings of the scenes, surfaces, plots, and traced backdrops
 npm run pptx -- --still                     # the same file without recordings, for a browser without an H.264 encoder
+npm run fuzz -- 60s                         # random clicks and keys on the deck by Bombadil, for 60 s at a desktop and at a phone width
 ```
 
 In a talk, `npm run pdf` and `npm run pptx` need only Node.js and Chrome, not `npm ci`. `npm run check` and `npm run tex` need Node.js 22.18 or later, as described under Tooling in `theme/REFERENCE.md`. `npm run edit` needs only Node.js 20 or later.
+
+`npm run fuzz` is run on demand only, and not by `npm run check`. It downloads Bombadil with `npx` at its first run, and needs Chrome. It fails when a property of `scripts/fuzz-spec.mjs` is broken, and on macOS when a copy of Chrome is left in the temp folder.
 
 Start Chrome only with the commands above or with `launch()` of `theme/scripts/chrome.mjs`, and end it with the `close()` of the returned browser. Do not run the binary of Chrome yourself, and do not end a Chrome with `kill` or `pkill`. On macOS, a Chrome without the flags of `launch()` copies its app into a temp folder at each start, and this copy is left behind when Chrome is ended by a signal.
 
