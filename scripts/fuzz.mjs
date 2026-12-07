@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findChrome } from '../theme/scripts/chrome.mjs';
 
 const talk = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bombadil = '@antithesishq/bombadil@0.8.1';
@@ -48,16 +49,16 @@ if (darwin && !env.CHROME) {
   const wrapper = join(scratch, 'chrome');
   writeFileSync(
     wrapper,
-    '#!/bin/sh\nexec "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --disable-features=MacAppCodeSignClone "$@"\n',
+    `#!/bin/sh\nexec "${findChrome()}" --disable-features=MacAppCodeSignClone "$@"\n`,
   );
   chmodSync(wrapper, 0o755);
   env.CHROME = wrapper;
 }
 
 const server = createServer(async (request, response) => {
-  const path = normalize(join(talk, decodeURIComponent(new URL(request.url, 'http://x').pathname)));
-  const file = path.endsWith(sep) ? join(path, 'index.html') : path;
   try {
+    const path = normalize(join(talk, decodeURIComponent(new URL(request.url, 'http://x').pathname)));
+    const file = path.endsWith(sep) ? join(path, 'index.html') : path;
     if (!file.startsWith(talk + sep)) throw new Error();
     const body = await readFile(file);
     response.writeHead(200, { 'Content-Type': types[extname(file).toLowerCase()] ?? 'application/octet-stream' }).end(body);
