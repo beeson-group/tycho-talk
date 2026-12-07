@@ -58,6 +58,16 @@ Start Chrome only with the commands above or with `launch()` of `theme/scripts/c
 
 ## Before you hand work over
 
+Verify: `npm run check`
+
+What to look at, by what you changed:
+
+- The deck: `index.html`. Serve it with `python3 -m http.server 4324 --bind 127.0.0.1` and open `http://127.0.0.1:4324/`. Saving from the editor needs `npm run edit`.
+- The editor: open the deck with the URL parameter `edit`.
+- Light and dark modes: `npm run check` writes both, to `check/light-*.png` and `check/dark-*.png`. Read the screenshots of every slide you changed.
+- Phones: look at the changed slides at a phone width in the browser.
+- `theme/` and the tooling are not changed here. A change to them is made in `talk/` of beeson-group/tycho, which has its own `npm run build` and `npm run test`.
+
 - In a talk synced with the web app, run `tycho-talk check --changed` and inspect the screenshots written for each changed slide. Hand work over only when the check passes without overflow, heading, or overlap errors.
 - In a standalone local talk folder, run `npm run check` and `npm run pdf`. Hand work over only when `npm run check` passes, and inspect the last page of each changed slide in `slides.pdf`, since `npm run check` does not fail on elements that overlap each other.
 - NEVER assume the failure was there before your change.
