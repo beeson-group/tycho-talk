@@ -6,7 +6,7 @@ on:
 
 jobs:
   pr_agent_job:
-    if: github.event.sender.type != 'Bot' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'beeson-group/tycho-talk' && github.event.sender.type != 'Bot' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       issues: write
