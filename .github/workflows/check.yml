@@ -32,12 +32,17 @@ jobs:
         run: node .github/serve-check.mjs
 
   deck:
-    name: deck (${{ matrix.browser }})
+    name: deck (${{ matrix.browser }}, ${{ matrix.part }})
     strategy:
       fail-fast: false
       matrix:
         # a talk in a private repository is checked in Chrome only, since its minutes are paid
         browser: ${{ fromJSON(github.event.repository.private && '["chrome"]' || '["chrome", "firefox"]') }}
+        # the two modes and the exports run in parallel, so that a long talk fits the time limit
+        part: [dark, light, exports]
+        exclude:
+          - browser: firefox
+            part: exports
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -48,19 +53,19 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - run: npm run check
-        if: ${{ matrix.browser == 'chrome' }}
+      - run: npm run check -- --themes ${{ matrix.part }}
+        if: ${{ matrix.browser == 'chrome' && matrix.part != 'exports' }}
       - name: Check the deck in Firefox, in a virtual display, since Firefox on Linux draws WebGL in software only in a window
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run check -- --browser firefox --out check/firefox
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run check -- --browser firefox --themes ${{ matrix.part }} --out check/firefox
         if: ${{ matrix.browser == 'firefox' }}
       - run: npm run pdf
-        if: ${{ !cancelled() && matrix.browser == 'chrome' }}
+        if: ${{ matrix.part == 'exports' }}
       - run: npm run pptx -- --still
-        if: ${{ !cancelled() && matrix.browser == 'chrome' }}
+        if: ${{ !cancelled() && matrix.part == 'exports' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}
         with:
-          name: slides-${{ matrix.browser }}
+          name: slides-${{ matrix.browser }}-${{ matrix.part }}
           path: |
             check/**/*.png
             slides.pdf
