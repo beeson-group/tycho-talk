@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   serve:
@@ -36,7 +36,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, firefox]
+        # a talk in a private repository is checked in Chrome only, since its minutes are paid
+        browser: ${{ fromJSON(github.event.repository.private && '["chrome"]' || '["chrome", "firefox"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
