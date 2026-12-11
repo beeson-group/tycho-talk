@@ -302,7 +302,7 @@ export function WorkspaceView({ projectId, config, onBack }: Props) {
       setOtherProjects(others);
       if (others.length && !sourceProjectId) await loadCopySourceSlides(others[0].id);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load projects for slide copy');
+      setError(err instanceof Error ? err.message : 'Could not load the talks to import from');
     }
   };
 
@@ -325,9 +325,9 @@ export function WorkspaceView({ projectId, config, onBack }: Props) {
         }
       }
       setShowTransfer(false);
-      setStatusNote('The slide was copied to the end of the talk');
+      setStatusNote('The slide was imported at the end of the talk');
     } catch (err) {
-      setError(err instanceof HttpError && err.status === 412 ? 'The deck kept changing while the slide was copied. Try again.' : err instanceof Error ? err.message : 'Slide copy failed');
+      setError(err instanceof HttpError && err.status === 412 ? 'The deck kept changing while the slide was imported. Try again.' : err instanceof Error ? err.message : 'Slide import failed');
     } finally {
       setCopying(false);
     }
@@ -834,9 +834,9 @@ export function WorkspaceView({ projectId, config, onBack }: Props) {
       )}
 
       {showTransfer && (
-        <Dialog title="Copy a slide from another talk" onClose={() => setShowTransfer(false)}>
+        <Dialog title="Import a slide from another talk" onClose={() => setShowTransfer(false)}>
           {otherProjects.length === 0 ? (
-            <p className="muted">There is no other talk to copy from.</p>
+            <p className="muted">There is no other talk to import from.</p>
           ) : (
             <>
               <select className="field" value={sourceProjectId} disabled={copying} onChange={(e) => void loadCopySourceSlides(e.target.value)} aria-label="Talk">
@@ -854,12 +854,12 @@ export function WorkspaceView({ projectId, config, onBack }: Props) {
                       {sl.index + 1}. {sl.heading}
                     </span>
                     <button type="button" className="btn" disabled={slidesLoading || copying} onClick={() => void copySlideIntoDeck(sl.html)}>
-                      Copy
+                      Import
                     </button>
                   </div>
                 ))}
               </div>
-              <p className="muted">Its media, figures, citations, and macros are copied with it.</p>
+              <p className="muted">Its media, figures, citations, and macros are imported with it.</p>
             </>
           )}
           <div className="end">
