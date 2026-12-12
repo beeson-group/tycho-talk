@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -168,6 +168,15 @@ async function copyFolder(from, to) {
   }
 }
 
+function sameFolder(from, to) {
+  if (!existsSync(to) || readdirSync(to).length !== readdirSync(from).length) return false;
+  return readdirSync(from, { withFileTypes: true }).every((entry) =>
+    entry.isDirectory()
+      ? sameFolder(join(from, entry.name), join(to, entry.name))
+      : existsSync(join(to, entry.name)) && readFileSync(join(from, entry.name)).equals(readFileSync(join(to, entry.name))),
+  );
+}
+
 async function copySkills() {
   const downloaded = join(root, 'theme', 'skills');
   if (!existsSync(downloaded)) return;
@@ -182,7 +191,7 @@ async function copySkills() {
 async function main() {
   const version = readVersion();
   if (installedVersion() === version) {
-    if (!existsSync(SKILLS)) await copySkills();
+    if (existsSync(join(root, 'theme', 'skills')) && !sameFolder(join(root, 'theme', 'skills'), SKILLS)) await copySkills();
     return;
   }
   const source = process.argv[2] || process.env.TYCHO_TALK_THEME || bundleUrl(version);
