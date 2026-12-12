@@ -62,4 +62,4 @@ The editor and the theme are developed in [beeson-group/tycho](https://github.co
 
 ## License
 
-The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the Tycho Talk Authors listed in [AUTHORS](/AUTHORS). The slides of a talk made with them are not covered by this license, as written in the exception for talks in [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See `brand/NOTICE.md`, downloaded with the theme, for more information.
+The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the tycho.talk Authors listed in [AUTHORS](/AUTHORS). The slides of a talk made with them are not covered by this license, as written in the exception for talks in [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See `brand/NOTICE.md`, downloaded with the theme, for more information.
