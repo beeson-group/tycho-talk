@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is either the template of Tycho Talk or a talk made from it. Tycho Talk is the tool of the Beeson group for talks as HTML slides on reveal.js. The deck is `index.html`, drawn by the theme in `theme/` and edited in the browser with the URL parameter `edit`.
+This repository is either the template of Tycho Talk or a talk made from it. Tycho Talk is the tool of the Beeson group for talks as HTML slides on reveal.js. The deck is the page `index.html`, displayed with the theme in the `theme/` folder and edited in the browser with the URL parameter `edit`.
 
 ## Hard invariants
 Hard invariants are never traded away for other goals. When a change would break one, stop and ask the person you work for.
@@ -9,17 +9,17 @@ Hard invariants are never traded away for other goals. When a change would break
 2. Great performance on slow machines is always an objective.
 3. The best part is no part. Complexity is never favored when a simpler solution exists.
 <!-- shared:end -->
-4. Talks work without a toolchain. To be edited and shown, a talk needs only Node.js 20 or later. The theme of the version named in `project.json` is downloaded by the launcher from a release of TyCHO into `theme/`, which is not committed.
+4. Talks work without a toolchain. To be edited and shown, a talk needs only Node.js 20 or later. The theme of the version named in the file `project.json` is downloaded by the launcher from a release of TyCHO into the `theme/` folder, which is not committed.
 5. Decks do not fetch anything at show time. Everything they load is vendored under `theme/vendor/` with its license.
 6. Editor saves keep every byte of `index.html` outside the edited text elements.
 7. Nothing in this repository is derived from DyLAN code.
 8. Every feature is supported in all browsers. Decks can be viewed and presented, and every control can be used, in current Chrome, Firefox, and Safari, on desktops and phones. Extras such as an export or an editor command may be missing in one browser. The user is then told so in a message.
 
 ## Writing a talk
-- Write slides with `.agents/skills/c-slides/SKILL.md` and tighten them with `.agents/skills/refine-slides/SKILL.md`. Each element is shown in the demo deck, `index.html` of the template.
-- To move a talk to a newer theme, set `themeVersion` in `project.json`, run `npm run tex`, and rename each old name in the Avoid column of the Terms table to its term.
-- Hand work over only when the check passes without overflow, heading, or overlap errors. In a talk synced with the web app, the check is `tycho-talk check --changed`. Read `check/steps-dark-NN.png` and `check/steps-light-NN.png` of each changed slide, since overlaps do not fail the check. Never assume a failure was there before your change.
-- Start Chrome only with the commands below or with `launch()` of `theme/scripts/chrome.mjs`, and end it with the `close()` of the browser that it returns, never with `kill` or `pkill`.
+- Write slides with the `c-slides` skill (`.agents/skills/c-slides/SKILL.md`) and tighten them with the `refine-slides` skill (`.agents/skills/refine-slides/SKILL.md`). Each element is shown in the demo deck, `index.html` of the template.
+- To move a talk to a newer theme, set the field `themeVersion` in the file `project.json`, run `npm run tex`, and rename each old name in the Avoid column of the Terms table to its term.
+- Hand work over only when the check passes without overflow, heading, or overlap errors. In a talk synced with the web app, the check is the command `tycho-talk check --changed`. Read the images `check/steps-dark-NN.png` and `check/steps-light-NN.png` of each changed slide, since overlaps do not fail the check. Never assume a failure was there before your change.
+- Start Chrome only with the commands below or with the function `launch()` of the script `theme/scripts/chrome.mjs`, and end it with the `close()` of the browser that it returns, never with `kill` or `pkill`.
 
 Verify: `npm run check`
 
@@ -36,12 +36,12 @@ Name things after the Term column, and do not use a word of the Avoid column. A 
 
 | Term | Meaning | Avoid |
 |---|---|---|
-| Deck | The page `index.html` of a talk, which holds its slides. | `presentation` |
+| Deck | The page `index.html` of a talk, which contains its slides. | `presentation` |
 | Slide | One `section` of the deck, shown one at a time in the show. | |
 | Step | The click of a talk at which an element appears, dims, or hides. | |
-| Stack | A `div` whose children are drawn in one place, one per step. | `overprint` |
+| Stack | A `div` whose children are displayed in one place, one per step. | `overprint` |
 | Hidden slide | A slide kept in the deck and left out of the show. | `skipped slide` |
-| Backdrop | Orbits drawn behind the words of a slide or in its figure box. | `drawing`, `data-scene` |
+| Backdrop | Orbits displayed behind the words of a slide or in its figure box. | `drawing`, `data-scene` |
 | Figure box | The box of a content slide in which one figure is placed. | `zone` |
 | Plate | The figure box over a whole figure slide, behind its heading and caption. | |
 | Text column | The column of words at the left of a content or split slide. | |
@@ -50,10 +50,10 @@ Name things after the Term column, and do not use a word of the Avoid column. A 
 | Formula | A math display or inline formula of a slide, typeset by MathJax. | `equation` |
 | Image | A graphic file on a slide, shown as an `img` for one or both modes. | `picture` |
 | PDF figure | A page of a PDF on a slide, shown as its render for each mode. | `PDF image`, `embedded PDF` |
-| Plot | An animated 2D figure drawn as SVG from a JSON script in the deck. | `chart` |
+| Plot | An animated 2D figure displayed as SVG from a JSON script in the deck. | `chart` |
 | Part | A named scope or curve of a TikZ figure shown as a step. | `Figure Part` |
 | TikZ figure | A figure in TikZ or pgfplots, compiled by `npm run tex` into `figures/name.js`. | |
-| Surface state | What a surface shows at a step, set by `data-surface-state`. | `data-surface-stage` |
+| Surface state | What a surface shows at a step, set by the attribute `data-surface-state`. | `data-surface-stage` |
 | Surface point | A named point on a surface, shown, dimmed, or filled at a step. | `data-surface-marks`, `surface mark` |
 | Trajectory | One polyline of a file of trajectories, traced over its times. | `data-strands` |
 | Shape | A `div` of class `shape`, placed with `translate` and sized in px. | `veil` |
@@ -66,7 +66,7 @@ Name things after the Term column, and do not use a word of the Avoid column. A 
 | Relay | The program through which a guest reaches the edit command of a host. | `hub` |
 | Thread | A comment with its replies, on one element or one slide. | `conversation`, `discussion` |
 | Comment | A text that a person of a session writes on an element or slide. | `annotation` |
-| Badge | The count of open threads of an element, drawn at its upper right corner. | `pin` |
+| Badge | The count of open threads of an element, displayed at its upper right corner. | `pin` |
 | Boxed text | Words framed by a thin rounded box in their own color. | `pill` |
 | Preamble | The LaTeX definitions of a talk, in `preamble.tex` next to the deck. | `macros file`, `style file` |
 | Theorem | A paragraph of class `theorem`, headed by its kind, number, and name. | `statement` |
