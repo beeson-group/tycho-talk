@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
@@ -9,6 +9,7 @@ const VERSION = /^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$/;
 const REPLACED_FOLDERS = ['theme', 'brand'];
 const ALLOWED_TOP = new Set(['theme', 'brand', 'styles']);
 const STAGING = join(root, '.theme-staging');
+const SKILLS = join(root, '.agents', 'skills');
 const DOWNLOAD_TIMEOUT_MS = 300_000;
 
 class Refused extends Error {}
@@ -159,9 +160,40 @@ async function install(entries, version) {
   await rm(STAGING, { recursive: true, force: true });
 }
 
+async function copyFolder(from, to) {
+  await mkdir(to, { recursive: true });
+  for (const entry of await readdir(from, { withFileTypes: true })) {
+    if (entry.isDirectory()) await copyFolder(join(from, entry.name), join(to, entry.name));
+    else await copyFile(join(from, entry.name), join(to, entry.name));
+  }
+}
+
+function sameFolder(from, to) {
+  if (!existsSync(to) || readdirSync(to).length !== readdirSync(from).length) return false;
+  return readdirSync(from, { withFileTypes: true }).every((entry) =>
+    entry.isDirectory()
+      ? sameFolder(join(from, entry.name), join(to, entry.name))
+      : existsSync(join(to, entry.name)) && readFileSync(join(from, entry.name)).equals(readFileSync(join(to, entry.name))),
+  );
+}
+
+async function copySkills() {
+  const downloaded = join(root, 'theme', 'skills');
+  if (!existsSync(downloaded)) return;
+  try {
+    await rm(SKILLS, { recursive: true, force: true });
+    await copyFolder(downloaded, SKILLS);
+  } catch (e) {
+    throw new Refused(`The skills of the theme could not be copied into ${SKILLS} (${e.message}), so run this again.`);
+  }
+}
+
 async function main() {
   const version = readVersion();
-  if (installedVersion() === version) return;
+  if (installedVersion() === version) {
+    if (existsSync(join(root, 'theme', 'skills')) && !sameFolder(join(root, 'theme', 'skills'), SKILLS)) await copySkills();
+    return;
+  }
   const source = process.argv[2] || process.env.TYCHO_TALK_THEME || bundleUrl(version);
   const bundle = await download(source, version);
   let entries;
@@ -171,6 +203,7 @@ async function main() {
     throw new Refused(`The theme bundle from ${source} is not a valid archive (${e.message}), hence the theme was left as it was and you can run this again to download the bundle once more.`);
   }
   await install(entries, version);
+  await copySkills();
   process.stdout.write(`The theme ${version} is installed in theme/.\n`);
 }
 

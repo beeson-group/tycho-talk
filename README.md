@@ -31,7 +31,7 @@ Want to work on the same deck with others, at the same time? Double-click the la
 
 ## Updating the theme
 
-Your talk keeps the version of the theme it was made with, written as `themeVersion` in `project.json`, so a new release never changes your slides by surprise. To update, change `themeVersion` to the new version and double-click the launcher again. The folders `theme/` and `brand/` are replaced at each update, so keep your own files out of them. The theme is downloaded from the releases of [beeson-group/tycho](https://github.com/beeson-group/tycho/releases), and its reference is in `theme/REFERENCE.md`.
+Your talk keeps the version of the theme it was made with, written as `themeVersion` in `project.json`, so a new release never changes your slides by surprise. To update, change `themeVersion` to the new version and double-click the launcher again. The folders `theme/`, `brand/`, and `.agents/skills/` are replaced at each update, so keep your own files out of them. The theme is downloaded from the releases of [beeson-group/tycho](https://github.com/beeson-group/tycho/releases), and its reference is in `theme/REFERENCE.md`.
 
 ## Editing with agents
 
@@ -40,7 +40,7 @@ This tool was built with agents.
 To create custom backdrops, animations, or other effects you want in your slides, ask your favorite agent. This repo contains an [AGENTS.md](/AGENTS.md) for this purpose.
 
 Collaboration with agents is encouraged to unleash the full expressive power of HTML.  
-We also have a few useful skills (found at [/.agents/skills/](/.agents/skills/)) which your agent will automatically find and load if it thinks it appropriate.
+We also have a few useful skills (downloaded by the launcher into `.agents/skills/`, with the theme) which your agent will automatically find and load if it thinks it appropriate.
 
 If you don't have access to a coding agent, however, do not worry: you will be able to do everything you know how to do in PowerPoint/Keynote from our editor mode, including creating new slides, modifying, moving, and resizing text boxes or titles, setting up steps to determine the order of appearance of your slide elements in the presentation, and a lot more.
 
