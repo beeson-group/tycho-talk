@@ -1,6 +1,7 @@
 /theme/
 /brand/
 /styles/beeson-*
+/.agents/skills/
 /.theme-staging/
 .session/
 check/
