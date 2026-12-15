@@ -1,4 +1,4 @@
-name: pr-agent
+name: PR Agent
 
 on:
   pull_request:
