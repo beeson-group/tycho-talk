@@ -64,6 +64,8 @@ jobs:
         if: ${{ !cancelled() && matrix.part == 'exports' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}
+        # a refused upload is not counted as a failed job, e.g. once the artifact storage of a private repository is used up
+        continue-on-error: true
         with:
           name: slides-${{ matrix.browser }}-${{ matrix.part }}
           path: |
@@ -71,6 +73,8 @@ jobs:
             slides.pdf
             slides.pptx
           if-no-files-found: warn
+          # the screenshots and the exports are kept for 3 days, since the storage of a talk in a private repository is paid
+          retention-days: 3
 
   pass:
     needs: [serve, deck]
