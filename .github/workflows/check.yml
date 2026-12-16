@@ -71,6 +71,8 @@ jobs:
             slides.pdf
             slides.pptx
           if-no-files-found: warn
+          # the screenshots and the exports are kept for 3 days, since the storage of a talk in a private repository is paid
+          retention-days: 3
 
   pass:
     needs: [serve, deck]
