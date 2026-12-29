@@ -28,11 +28,17 @@ PRE-RELEASE: The template is currently still in beta. View the most up to date v
 
 ## Editing with agents
 
-This repo contains an [AGENTS.md](/AGENTS.md) for this purpose.
+To create custom backdrops, animations, or other effects you want in your slides, ask your favorite agent.
+
+Collaboration with agents is _encouraged_ to unleash the full expressive power of HTML.
+
+If you don't have access to a coding agent, however, do not worry: you will be able to do everything you know how to do in PowerPoint/Keynote from our editor mode, including creating new slides, modifying, moving, and resizing text boxes or titles, setting up steps to determine the order of appearance of your slide elements in the talk, and a lot more.
+
+You will also be able to accomplish what other slide editor apps do NOT enable you to do: edit LaTeX source directly from the slide they appear on, edit and animate code in code boxes, render custom QR codes from a URL, and, again, a lot more.
 
 ## Presenting
 
-To present your slides, click on the Present button at the top of your editor. This will enter presentator mode.
+To present your slides, click on the Present button at the top of your editor. This will enter presentator mode. You can also press `p`. To go back to editor mode, press `e`.
 
 ## Contributing
 
