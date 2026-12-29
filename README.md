@@ -19,12 +19,12 @@ PRE-RELEASE: The template is currently still in beta. View the most up to date v
 
 ## Setup
 
-1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend naming your repository something like `talk-{name-of-your-talk}`. The name of the repository becomes part of the URL of the slides on GitHub Pages (where your repo's slides are automatically deployed).
-2. In the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, every push to `main` deploys your slides.
-3. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
-4. Clone the new repository and navigate to its directory.
-5. To start editing, double-click the launcher command for your operating system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). On first run this downloads the theme. After that, the same command works for editing offline. Once the theme is downloaded, you can also edit your slides without the launcher command: open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard (or add `?edit` to the address in the URL bar). This will enter editor mode.
-6. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to PDF and PPTX (File > Export To > {PDF, PPTX} while in editor mode).
+1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend naming your repository something like `talk-{name-of-your-talk}`.
+2. Clone the new repository and navigate to its directory.
+3. To start editing, double-click the launcher command for your operating system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). On first run this downloads the theme. After that, the same command works for editing offline. Once the theme is downloaded, you can also edit your slides without the launcher command: open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard (or add `?edit` to the address in the URL bar). This will enter editor mode.
+4. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to PDF and PPTX (File > Export To > {PDF, PPTX} while in editor mode).
+5. (Optional, recommended) To deploy your slides to GitHub a free pages website, in GitHub on the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, your slides are redeployed on every push to `main` branch.
+6. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
 
 ## Editing with agents
 
