@@ -38,7 +38,7 @@ You will also be able to accomplish what other slide editor apps do NOT enable y
 
 ## Presenting
 
-To present your slides, click on the Present button at the top of your editor. This will enter presentator mode. You can also press `p`. To go back to editor mode, press `e`.
+To present your slides, click on the Present button at the top of your editor (or press `p`). To go back to editor mode, press `e`.
 
 ## Contributing
 
