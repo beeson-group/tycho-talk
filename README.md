@@ -17,7 +17,7 @@ The slides (and editor) consist of a single [index.html](/index.html) file, whic
 
 PRE-RELEASE: The template is currently still in beta. View the most up to date version of the template at [beeson-group.github.io/tycho-talk](https://beeson-group.github.io/tycho-talk/).
 
-## Using this template
+## Setup
 
 1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend naming your repository something like `talk-{name-of-your-talk}`. The name of the repository becomes part of the URL of the slides on GitHub Pages (where your repo's slides are automatically deployed).
 2. In the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, every push to `main` deploys your slides.
@@ -32,9 +32,7 @@ This repo contains an [AGENTS.md](/AGENTS.md) for this purpose.
 
 ## Presenting
 
-To present your slides, click on the Present button at the top of your editor. This will enter presentation mode.
-
-Rest the mouse at the bottom edge of the window for a moment to magnify the progress line into a scrubber (on a phone or a tablet, rest a finger on the bottom edge, slide it along the scrubber, and lift it on the slide you want).
+To present your slides, click on the Present button at the top of your editor. This will enter presentator mode.
 
 ## Contributing
 
@@ -42,4 +40,4 @@ The editor and the theme are developed in [beeson-group/tycho](https://github.co
 
 ## License
 
-The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the tycho.talk Authors listed in [AUTHORS](/AUTHORS). The slides of a talk made with them are not covered by this license, as written in the exception for talks in [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See `brand/NOTICE.md`, downloaded with the theme, for more information.
+The code itself and the `beeson` theme are [AGPL-3.0](/LICENSE), copyright of the tycho.talk Authors listed in [AUTHORS](/AUTHORS). The talks themselves are an exception, see [NOTICE](/NOTICE). The Princeton and group logo in `brand/` are trademarks and are NOT COVERED by this license. See `brand/NOTICE.md`, downloaded with the theme, for more information.
