@@ -13,18 +13,17 @@ But editing raw HTML sucks.
 So we built our own in-house editor, which combines the best ideas from PowerPoint, Keynote, and Beamer, all in one place.  
 Minus all the bloat.
 
-The slides (and editor) consist of a single [index.html](/index.html) file, which you open with a double click, from any machine (mobile too), without any requirements other than having a browser. The theme next to it is downloaded once, the first time you run the launcher of your talk (see below). The slides are themed to the [Beeson Group](https://beeson.princeton.edu/)'s colors. 
+The slides (and editor) consist of a single [index.html](/index.html) file, which you open with a double click, from any machine (mobile too), without any requirements other than having a browser. The slides are themed to the [Beeson Group](https://beeson.princeton.edu/)'s colors. 
 
 PRE-RELEASE: The template is currently still in beta. View the most up to date version of the template at [beeson-group.github.io/tycho-talk](https://beeson-group.github.io/tycho-talk/).
 
 ## Using this template
 
-1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend toggling 'Include all branches' off and naming your repository something like `talk-{name-of-your-talk}`. The name of the repository becomes part of the URL of the slides on GitHub Pages (where your repo's slides are automatically deployed), e.g. `https://{owner}.github.io/talk-{name-of-your-talk}/`, where `{owner}` is your GitHub username.
+1. From GitHub, click the green 'Use this template' button on the top right corner of this repo's landing page, then 'Create a new repository'. I recommend naming your repository something like `talk-{name-of-your-talk}`. The name of the repository becomes part of the URL of the slides on GitHub Pages (where your repo's slides are automatically deployed).
 2. In the new repository, go to Settings > Pages and set Source to 'GitHub Actions'. You only do this once. From then on, every push to `main` deploys your slides.
 3. (Optional) Modify `README.md` of the new repository with information about your talk, overwriting the text you are reading right now.
-4. Clone the new repository, and double-click the launcher for your system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). The first run downloads the theme into `theme/`, `brand/`, and `styles/`, and then opens the editor. After that, editing works offline.
-5. Once the theme is downloaded, you can also create and edit your slides without the launcher: open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard. This will enter editor mode.
-(This appends the text `?edit` to your browser tab's URL bar, e.g. `https://{owner}.github.io/talk-{name-of-your-talk}?edit`. You can reach the editor by typing this out manually too).
+4. Clone the new repository, and double-click the launcher for your system: `run-macos.command`, `run-windows.cmd`, or `run-linux.sh` (you need [Node.js](https://nodejs.org/) 20 or later). The first run downloads the theme, and then opens the editor. After that, editing works offline.
+5. Once the theme is downloaded, you can also create and edit your slides without the launcher: open `index.html` (at the root of this repository) in your favorite browser. Then, press the `e` key on your keyboard (or add `?edit` to the address). This will enter editor mode.
 6. When you are happy, click on the save button, which overwrites your repository's local `index.html`. We also support exports to PDF (File > Export To > PDF… while in editor mode).
 
 Want to work on the same deck with others, at the same time? Double-click the launcher in your talk folder, press Share, connect to your group's relay, and send the link around. Everyone edits live from their own browser, with no accounts and no paid service, and every edit lands in your local `index.html`.
